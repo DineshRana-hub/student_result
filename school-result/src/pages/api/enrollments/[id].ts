@@ -1,8 +1,9 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import { NextApiResponse } from "next";
 import { EnrollmentController } from "@/controllers/enrollment.controller";
-import { withAuth } from "@/middleware/auth";
+import { withAuth, AuthenticatedRequest } from "@/middleware/auth";
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+
+export default async function handler(req: AuthenticatedRequest, res: NextApiResponse) {
   if (req.method === "PUT") {
     return withAuth(["school"])(EnrollmentController.update)(req, res);
   }

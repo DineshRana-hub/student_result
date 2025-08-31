@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import dbConnect from '@/lib/db';
-import { signupSchool, loginSchool, verifySchoolOtp, setSchoolPassword } from '@/controllers/school.controller';
+import { signupSchool,  verifySchoolOtp, setSchoolPassword, forgotPassword, changePassword } from '@/controllers/school.controller';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   await dbConnect();
@@ -17,6 +17,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return setSchoolPassword(req, res);
   }
 
+  if (req.method === 'POST' && req.query.action === 'forgot-password') {
+  return forgotPassword(req, res);
+}
+
+if (req.method === 'POST' && req.query.action === 'change-password') {
+  return changePassword(req, res);
+}
  
   return res.status(405).json({ message: 'Method Not Allowed' });
 }
