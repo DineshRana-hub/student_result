@@ -1,7 +1,40 @@
 import School, { ISchoolDocument } from '@/models/School';
 
-export const findAllSchools = async (): Promise<ISchoolDocument[]> => {
-  return await School.find({ isDeleted: false });
+interface FindSchoolsParams {
+  q?: string;
+  location?: string;
+  status?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export const findSchools = async ({
+  q,
+  location,
+  status,
+  page = 1,
+  pageSize = 10,
+}: FindSchoolsParams): Promise<{ data: ISchoolDocument[]; total: number }> => {
+  const filter: any = { isDeleted: false };
+if (q) {
+    filter.$or = [
+      { name: { $regex: q, $options: 'i' } },
+      { email: { $regex: q, $options: 'i' } },
+    ];
+  }
+  if (location && location !== 'all') {
+    filter.location = location;
+  }
+  if (status && status !== 'all') {
+    filter.status = status;
+  }
+const total = await School.countDocuments(filter);
+const data = await School.find(filter)
+    .skip((page - 1) * pageSize)
+    .limit(pageSize)
+    .sort({ createdAt: -1 });
+
+  return { data, total };
 };
 
 export const findSchoolById = async (id: string): Promise<ISchoolDocument | null> => {

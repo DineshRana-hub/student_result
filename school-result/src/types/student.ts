@@ -34,7 +34,7 @@ export interface IStudent extends IBaseAudit {
 // DTOs
 
 export interface IStudentCreateDto {
-
+    
   admissionNo?: string;
   name: string;
   dob: Date;

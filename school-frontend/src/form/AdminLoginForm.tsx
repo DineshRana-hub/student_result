@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
-import { login } from "@/services/admin/authService";
+import { login } from "@/services/authService";
 
 export default function LoginForm() {
   const router = useRouter();

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
-import { login } from "@/services/admin/authService";
+import { login } from "@/services/authService";
 
   
 export default function LoginCard() {
@@ -26,7 +26,7 @@ async function handleSubmit(e: React.FormEvent) {
       document.cookie = `token=${response.token}; path=/; secure; sameSite=lax`;
 
       if(response.role=="admin"){  router.push("/admin/dashboard");}
-       else{ router.push("/admin/dashboard") }
+       else{ router.push("/") }
     } catch (err: any) {
       setError(err.response?.data?.message || "Invalid credentials");
     } finally {

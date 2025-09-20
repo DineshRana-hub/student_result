@@ -1,14 +1,17 @@
- interface School {
-  id: string;
+ interface ISchoolSignupDto {
   name: string;
-  location: string;
-  principal: string;
-  students: number;
-  status: "Active" | "Inactive";
-}
-
- interface Activity {
-  id: string;
-  message: string;
-  timestamp: string;
+  email: string;
+  password?: string;
+  phoneNumber?: string;
+  location?: string;
+  establishedYear?: Date;
+  principal?: {
+    name: string;
+    email: string;
+    phone?: string;
+  };
+  staffCount?: number;
+  studentCount?: number;
+  website?: string;
+  documents?: { fileUrl: string; uploadedAt: Date }[];
 }

@@ -2,7 +2,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 import * as schoolService from '@/services/school.service';
 import { ISchoolSignupDto, ISchoolLoginDto } from '@/types/school';
 import { AuthenticatedRequest } from '@/middleware/auth';
-import { verifySchoolByAdmin } from "@/services/school.service";
+import { verifySchoolByAdmin } from '@/services/admin.service';
 import { verifyToken } from '@/services/school.service';
 
 export const signupSchool = async (req: NextApiRequest, res: NextApiResponse) => {
@@ -46,16 +46,25 @@ export const loginSchool = async (req: NextApiRequest, res: NextApiResponse) => 
   }
 };
 
-export const getAllSchools = async (_req: NextApiRequest, res: NextApiResponse) => {
+export const getAllSchools = async (req: AuthenticatedRequest, res: NextApiResponse) => {
   try {
-    const schools = await schoolService.getAllSchools();
-    return res.status(200).json(schools);
+    const { q, location, status, page = '1', pageSize = '10' } = req.query;
+
+    const result = await schoolService.getSchools({
+      q: q as string,
+      location: location as string,
+      status: status as string,
+      page: parseInt(page as string, 10),
+      pageSize: parseInt(pageSize as string, 10),
+    });
+
+    return res.status(200).json(result);
   } catch (error: any) {
     return res.status(500).json({ error: error.message });
   }
 };
 
-export const getSchoolById = async (req: NextApiRequest, res: NextApiResponse) => {
+export const getSchoolById = async (req: AuthenticatedRequest, res: NextApiResponse) => {
   try {
     const { id } = req.query as { id: string };
     const school = await schoolService.getSchoolById(id);
@@ -66,7 +75,7 @@ export const getSchoolById = async (req: NextApiRequest, res: NextApiResponse) =
   }
 };
 
-export const updateSchool = async (req: NextApiRequest, res: NextApiResponse) => {
+export const updateSchool = async (req: AuthenticatedRequest, res: NextApiResponse) => {
   try {
     const { id } = req.query as { id: string };
     const updatedSchool = await schoolService.updateSchool(id, req.body);
@@ -77,7 +86,7 @@ export const updateSchool = async (req: NextApiRequest, res: NextApiResponse) =>
   }
 };
 
-export const softDeleteSchool = async (req: NextApiRequest, res: NextApiResponse) => {
+export const softDeleteSchool = async (req: AuthenticatedRequest, res: NextApiResponse) => {
   try {
     const { id } = req.query as { id: string };
     const school = await schoolService.softDeleteSchool(id);
@@ -88,7 +97,7 @@ export const softDeleteSchool = async (req: NextApiRequest, res: NextApiResponse
   }
 };
 
-export const hardDeleteSchool = async (req: NextApiRequest, res: NextApiResponse) => {
+export const hardDeleteSchool = async (req: AuthenticatedRequest, res: NextApiResponse) => {
   try {
     const { id } = req.query as { id: string };
     const school = await schoolService.hardDeleteSchool(id);

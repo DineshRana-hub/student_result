@@ -105,10 +105,15 @@ export const verifyToken = (token: string) => {
 };
 
 // ✅ Other school operations
-export const getAllSchools = async () => {
-  return await schoolRepo.findAllSchools();
+export const getSchools = async (filters: {
+  q?: string;
+  location?: string;
+  status?: string;
+  page?: number;
+  pageSize?: number;
+}) => {
+  return await schoolRepo.findSchools(filters);
 };
-
 export const getSchoolById = async (id: string) => {
   return await schoolRepo.findSchoolById(id);
 };
@@ -141,13 +146,7 @@ export const uploadDocument = async (schoolId: string, fileUrl: string) => {
 
   return school;
 };
-export const verifySchoolByAdmin = async (id: string): Promise<ISchoolDocument> => {
-  const school = await schoolRepo.findSchoolById(id);
-  if (!school) {
-    throw new Error("School not found");
-  }
-  return school;
-};
+
 
 // services/school.service.ts
 

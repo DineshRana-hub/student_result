@@ -43,7 +43,7 @@ return (
 <div className="mt-6 text-center text-sm text-gray-600">
 <a href="/forgot" className="hover:text-blue-700">Forgot Password?</a>
 <span className="mx-2">•</span>
-<a href="/register" className="text-blue-600 hover:underline">Create a New School Account</a>
+<a href="/signup" className="text-blue-600 hover:underline">Create a New School Account</a>
 </div>
 </div>
 </div>
