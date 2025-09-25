@@ -1,11 +1,16 @@
 import mongoose, { Schema, Document, Types } from "mongoose";
 
 export interface ISubject {
-  code: string;
   name: string;
-  theory: number;
-  practical: number;
-  total: number;
+  theory?: {
+    code: string;
+    marks: number;
+  };
+  practical?: {
+    code: string;
+    marks: number;
+  };
+  total?: number;
   grade?: string;
   remarks?: string;
 }
@@ -19,8 +24,7 @@ export interface IBaseAudit {
   deletedAt?: Date;
 }
 
-
-export interface IResultDocument extends Document , IBaseAudit {
+export interface IResultDocument extends Document, IBaseAudit {
   schoolId: Types.ObjectId;
   studentId: Types.ObjectId;
   enrollmentId: Types.ObjectId;
@@ -51,10 +55,15 @@ function getGradeAndRemark(percentage: number) {
 }
 
 const SubjectSchema = new Schema<ISubject>({
-  code: { type: String, required: true },
   name: { type: String, required: true },
-  theory: { type: Number, default: 0 },
-  practical: { type: Number, default: 0 },
+  theory: {
+    code: { type: String },
+    marks: { type: Number, default: 0 },
+  },
+  practical: {
+    code: { type: String },
+    marks: { type: Number, default: 0 },
+  },
   total: { type: Number, default: 0 },
   grade: { type: String },
   remarks: { type: String },
@@ -80,11 +89,11 @@ const ResultSchema = new Schema<IResultDocument>(
 
     publishedDate: { type: Date, default: Date.now },
     isDeleted: { type: Boolean, default: false },
+
     createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
     updatedBy: { type: Schema.Types.ObjectId, ref: "User" },
     deletedBy: { type: Schema.Types.ObjectId, ref: "User" },
     deletedAt: { type: Date },
-    
   },
   { timestamps: true }
 );
@@ -96,7 +105,9 @@ ResultSchema.pre("save", function (next) {
   if (result.subjects && result.subjects.length > 0) {
     // Calculate subject totals, grade, remarks
     result.subjects.forEach(s => {
-      s.total = (s.theory || 0) + (s.practical || 0);
+      const theoryMarks = s.theory?.marks || 0;
+      const practicalMarks = s.practical?.marks || 0;
+      s.total = theoryMarks + practicalMarks;
 
       // assume max 100 per subject
       const percentage = (s.total / 100) * 100;

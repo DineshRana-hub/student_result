@@ -9,7 +9,17 @@ export class ResultCreateDto implements IResultCreateDto {
   academicYear: string;
   term?: number;
 
-  subjects: { name: string; code:string; theory: number; practical: number }[];
+  subjects: {
+    name: string;
+    theory?: {
+      code: string;
+      marks: number;
+    };
+    practical?: {
+      code: string;
+      marks: number;
+    };
+  }[];
 
   constructor(data: IResultCreateDto) {
     this.schoolId = data.schoolId;
@@ -21,9 +31,12 @@ export class ResultCreateDto implements IResultCreateDto {
 
     this.subjects = data.subjects.map(s => ({
       name: s.name,
-      code: s.code, 
-      theory: s.theory,
-      practical: s.practical,
+      theory: s.theory
+        ? { code: s.theory.code, marks: s.theory.marks }
+        : undefined,
+      practical: s.practical
+        ? { code: s.practical.code, marks: s.practical.marks }
+        : undefined,
     }));
   }
 }
@@ -31,13 +44,33 @@ export class ResultCreateDto implements IResultCreateDto {
 export class ResultUpdateDto implements IResultUpdateDto {
   examType?: string;
   term?: number;
-  subjects?: { name: string; code:string; theory: number; practical: number }[];
+  subjects?: {
+    name: string;
+    theory?: {
+      code: string;
+      marks: number;
+    };
+    practical?: {
+      code: string;
+      marks: number;
+    };
+  }[];
   remarks?: string;
 
   constructor(data: IResultUpdateDto) {
     this.examType = data.examType;
     this.term = data.term;
-    this.subjects = data.subjects;
+    this.subjects = data.subjects
+      ? data.subjects.map(s => ({
+          name: s.name,
+          theory: s.theory
+            ? { code: s.theory.code, marks: s.theory.marks }
+            : undefined,
+          practical: s.practical
+            ? { code: s.practical.code, marks: s.practical.marks }
+            : undefined,
+        }))
+      : undefined;
     this.remarks = data.remarks;
   }
 }

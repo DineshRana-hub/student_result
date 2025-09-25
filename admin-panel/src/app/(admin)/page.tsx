@@ -24,7 +24,7 @@ export default function DashboardPage() {
     const fetchData = async () => {
       try {
         const data = await getSecureAdminData();
-        setUser(data); // ✅ store full raw response
+        setUser(data); 
         
 
         const [statsRes, schoolsRes, activitiesRes] = await Promise.all([

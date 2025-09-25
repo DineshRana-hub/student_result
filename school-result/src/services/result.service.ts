@@ -6,13 +6,21 @@ export const createResult = async (data: IResultCreateDto , userId: string) => {
   const studentId = new mongoose.Types.ObjectId(data.studentId);
   const enrollmentId = new mongoose.Types.ObjectId(data.enrollmentId);
 
-  const subjects = data.subjects.map(s => ({
-    code: s.code,
-    name: s.name,
-    theory: s.theory,
-    practical: s.practical,
-    total: s.theory + s.practical, // ✅ required in schema
-  }));
+   const subjects = data.subjects.map(s => {
+    const theoryMarks = s.theory?.marks || 0;
+    const practicalMarks = s.practical?.marks || 0;
+
+    return {
+      name: s.name,
+      theory: s.theory
+        ? { code: s.theory.code, marks: s.theory.marks }
+        : undefined,
+      practical: s.practical
+        ? { code: s.practical.code, marks: s.practical.marks }
+        : undefined,
+      total: theoryMarks + practicalMarks, // ✅ auto calculated
+    };
+  });
 
   return resultRepo.createResult({
     ...data,
@@ -28,20 +36,34 @@ export const createResult = async (data: IResultCreateDto , userId: string) => {
 };
 
 // --- UPDATE ---
-export const updateResult = async (id: string, data: IResultUpdateDto , userId: string) => {
+export const updateResult = async (
+  id: string,
+  data: IResultUpdateDto,
+  userId: string
+) => {
   let updateData: any = { ...data };
 
   if (data.subjects) {
-    updateData.subjects = data.subjects.map(s => ({
-      code: s.code,
-      name: s.name,
-      theory: s.theory,
-      practical: s.practical,
-      total: s.theory + s.practical, // ✅ required by schema
-    }));
+    updateData.subjects = data.subjects.map(s => {
+      const theoryMarks = s.theory?.marks || 0;
+      const practicalMarks = s.practical?.marks || 0;
+
+      return {
+        name: s.name,
+        theory: s.theory
+          ? { code: s.theory.code, marks: s.theory.marks }
+          : undefined,
+        practical: s.practical
+          ? { code: s.practical.code, marks: s.practical.marks }
+          : undefined,
+        total: theoryMarks + practicalMarks,
+      };
+    });
   }
-updateData.updatedBy = new mongoose.Types.ObjectId(userId); // ✅ who updated
+
+  updateData.updatedBy = new mongoose.Types.ObjectId(userId); // ✅ who updated
   updateData.updatedAt = new Date();
+
   return resultRepo.updateResult(id, updateData);
 };
 

@@ -8,7 +8,12 @@ import { usePathname } from "next/navigation";
 
 const nav = [
 { label: "Dashboard", href: "/", icon: Home },
-{ label: "Students", href: "/students", icon: Users2 },
+ {
+    label: "Students",
+    href: "/students",
+    icon: Users2,
+ 
+  },
 { label: "Teachers", href: "/teachers", icon: GraduationCap },
 { label: "Results", href: "/results", icon: FileText },
 { label: "Attendance", href: "/attendance", icon: CalendarCheck2 },

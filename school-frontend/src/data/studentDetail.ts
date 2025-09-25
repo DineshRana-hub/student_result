@@ -1,0 +1,92 @@
+export const mockStudent: IStudentProfile = {
+  _id: "stu-001",
+  photoUrl: "/images/student-1.jpg",
+  firstName: "Arya",
+  lastName: "Shrestha",
+  studentId: "S-2025-0001",
+  dob: "2012-04-14",
+  gender: "female",
+  guardianName: "Suman Shrestha",
+  contactNumber: "+977-9800000001",
+  schoolId: "SCH-0001",
+  enrollments: [
+    {
+      enrollmentId: "ENR-2020-001",
+      academicYear: "2020-2021",
+      className: "Class 1",
+      section: "A",
+      admissionDate: "2020-03-01",
+    },
+    {
+      enrollmentId: "ENR-2021-002",
+      academicYear: "2021-2022",
+      className: "Class 2",
+      section: "A",
+      admissionDate: "2021-04-05",
+    },
+    {
+      enrollmentId: "ENR-2022-003",
+      academicYear: "2022-2023",
+      className: "Class 3",
+      section: "B",
+      admissionDate: "2022-04-07",
+    },
+    {
+      enrollmentId: "ENR-2023-004",
+      academicYear: "2023-2024",
+      className: "Class 5",
+      section: "A",
+      admissionDate: "2023-04-10",
+    },
+    {
+      enrollmentId: "ENR-2024-005",
+      academicYear: "2024-2025",
+      className: "Class 6",
+      section: "A",
+      admissionDate: "2024-04-12",
+    },
+  ],
+
+  // results history
+  results: [
+    {
+      examType: "Midterm",
+      academicYear: "2023-2024",
+      subjects: [
+        { name: "Math", mark: 82 },
+        { name: "Science", mark: 76 },
+        { name: "English", mark: 88 },
+      ],
+      total: 246,
+      grade: "A-",
+      remarks: "Good performance",
+      date: "2024-03-22",
+    },
+    {
+      examType: "Final",
+      academicYear: "2023-2024",
+      subjects: [
+        { name: "Math", mark: 90 },
+        { name: "Science", mark: 84 },
+        { name: "English", mark: 92 },
+      ],
+      total: 266,
+      grade: "A",
+      remarks: "Excellent",
+      date: "2024-11-30",
+    },
+    {
+      examType: "Midterm",
+      academicYear: "2024-2025",
+      subjects: [
+        { name: "Math", mark: 86 },
+        { name: "Science", mark: 81 },
+        { name: "English", mark: 89 },
+      ],
+      total: 256,
+      grade: "A",
+      remarks: "Strong",
+      date: "2025-03-18",
+    },
+  ],
+};
